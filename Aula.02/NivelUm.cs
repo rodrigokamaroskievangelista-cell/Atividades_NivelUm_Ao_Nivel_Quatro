@@ -47,6 +47,7 @@ namespace aula02
             } while (tecla.KeyChar != '0');
         }
 
+        #region Crescente
         private static void ContagemCrescente()
         {
             Console.Clear();
@@ -70,7 +71,9 @@ namespace aula02
             Console.WriteLine("\n\nPressione qualquer tecla para voltar...");
             Console.ReadKey(intercept: true);
         }
+        #endregion
 
+        #region Regessiva
         private static void ContagemRegressiva()
         {
             Console.Clear();
@@ -94,5 +97,6 @@ namespace aula02
             Console.WriteLine("\n\nPressione qualquer tecla para voltar...");
             Console.ReadKey(intercept: true);
         }
+        #endregion
     }
 }
