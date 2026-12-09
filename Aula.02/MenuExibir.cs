@@ -10,6 +10,7 @@ internal class Menu
         Console.WriteLine("");
         Console.WriteLine("0. Sair");
         Console.WriteLine("1. Apresentar Nivel I ");
+        Console.WriteLine("2. Apresentar Nivel II");
         Console.WriteLine("");
         Console.Write("Opção: ");
 
@@ -32,6 +33,10 @@ internal class Menu
 
                 case '1':
                     NivelUm.Iniciar();
+                    break;
+                
+                case '2':
+                    NivelDois.Iniciar();
                     break;
 
                 default:

@@ -14,7 +14,8 @@ namespace aula02
             Console.WriteLine("2. Contagem Regressiva");
             Console.WriteLine("3. Números pares");
             Console.WriteLine("4. Números Ímpares ");
-            Console.WriteLine("5. ")
+            Console.WriteLine("5. Invervalo de Números");
+            Console.WriteLine("6. Tabuada");
             Console.WriteLine("");
             Console.Write("Opção: ");
 
@@ -48,6 +49,14 @@ namespace aula02
                     
                     case '4':
                         ContagemImpares();
+                        break;
+
+                    case '5':
+                        IntervaloPerso();
+                        break;
+
+                    case '6':
+                        Tabuada();
                         break;
 
                     default:
@@ -153,7 +162,7 @@ namespace aula02
                 Console.Write("Número inválido! Digite um número inteiro maior ou igual a 1: ");
             }
 
-            Console.WriteLine($"\nContando de 1 até {limite} é exibir pares:");
+            Console.WriteLine($"\nContando de 1 até {limite} é exibir Ìmpares: ");
 
             for (int i = 1; i <= limite; i++)
             {
@@ -167,5 +176,44 @@ namespace aula02
             Console.ReadKey(intercept: true);
         }
         #endregion
+
+        private static void IntervaloPerso()
+        {
+            Console.Clear();
+            Console.WriteLine("### Intervalo personalizado ### \n");
+
+            int inicial, final;
+            Console.Write("Informe um valor inicial: ");
+            inicial = int.Parse(Console.ReadLine());
+
+            Console.Write("Informe um valor final:  ");
+            final = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("\nNúmero invalido: ");
+
+            for(int i = inicial; i <= final; i++)
+            {
+                Console.WriteLine(i);
+            }
+            Console.ReadKey();
+        }
+
+        private static void Tabuada()
+        {
+            Console.Clear();
+            Console.WriteLine("## Tabuada ##");
+
+            int numero;
+
+            Console.Write("Informe um Nuúmero da Tabuada: ");
+            numero = int.Parse(Console.ReadLine());
+
+            for (int i = 1; i <= 10; i++)
+            {
+                Console.WriteLine($"{numero} x {i} = {numero * i} ");
+            }
+            
+            Console.ReadKey();
+        }
     }
 }
