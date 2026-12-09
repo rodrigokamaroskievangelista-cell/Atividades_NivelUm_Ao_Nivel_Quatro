@@ -14,6 +14,7 @@ namespace aula02
             Console.WriteLine("2. Contagem Regressiva");
             Console.WriteLine("3. Números pares");
             Console.WriteLine("4. Números Ímpares ");
+            Console.WriteLine("5. ")
             Console.WriteLine("");
             Console.Write("Opção: ");
 
@@ -138,8 +139,7 @@ namespace aula02
         }
         #endregion
 
-
-        #region Pares
+        #region Ímpares
         private static void ContagemImpares()
         {
             Console.Clear();
@@ -159,7 +159,7 @@ namespace aula02
             {
                 if (i % 2 != 0)
                 {
-                    Console.Write($"{i} ");
+                    Console.Write($"{i}, ");
                 }
             }
 
