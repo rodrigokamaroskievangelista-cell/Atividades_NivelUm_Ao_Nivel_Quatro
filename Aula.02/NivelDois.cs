@@ -80,35 +80,37 @@ namespace aula02
         private static void SomaMedia()
         {
             Console.Clear();
-            Console.WriteLine("### Soma e Media ###");
+            Console.WriteLine("### Soma e Média ###\n");
 
             int limite;
-            int soma = 0;
+            double soma = 0;
 
-            Console.Write("Qual número deseja somar e ver a media: ");
+            Console.Write("Quantos números deseja informar: ");
 
             while (!int.TryParse(Console.ReadLine(), out limite) || limite < 1)
             {
-                Console.Write("Número inválido! Digite um número inteiro maior ou igual a 1: ");
+                Console.Write("Número inválido! Digite uma quantidade maior que zero: ");
             }
-
-            Console.WriteLine($"\nContando de 1 até {limite}:");
 
             for (int i = 1; i <= limite; i++)
             {
-                Console.Write(i);
-                soma += i;
+                double numero;
 
-                if (i < limite)
+                Console.Write($"Informe o {i}º número: ");
+
+                while (!double.TryParse(Console.ReadLine(), out numero))
                 {
-                    Console.Write(" + ");
+                    Console.Write("Número inválido! Digite novamente: ");
                 }
+
+                soma += numero;
             }
 
-            double media = (double)soma / limite;
+            double media = soma / limite;
 
-            Console.WriteLine($" = {soma}");
-            Console.WriteLine($"Media aritmetica: {media:F2}");
+            Console.WriteLine("\n### Resultado ###");
+            Console.WriteLine($"Soma dos números: {soma:F2}");
+            Console.WriteLine($"Média aritmética: {media:F2}");
 
             Console.WriteLine("\nPressione qualquer tecla para voltar...");
             Console.ReadKey(intercept: true);
