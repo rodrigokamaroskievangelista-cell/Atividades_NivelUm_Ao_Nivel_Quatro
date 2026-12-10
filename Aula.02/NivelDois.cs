@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 
 namespace aula02
 {
@@ -16,6 +17,8 @@ namespace aula02
             Console.WriteLine("3. Positivos, Negativos e Zeros");
             Console.WriteLine("4. Soma Pares e Ímpares");
             Console.WriteLine("5. Maior e Menor");
+            Console.WriteLine("6. Fatorial");
+            Console.WriteLine("7. Resultado Escolar");
             Console.WriteLine("");
             Console.Write("Opção: ");
 
@@ -53,6 +56,14 @@ namespace aula02
 
                     case '5':
                         MaiorMenor();
+                        break;
+
+                    case '6':
+                        Fatorial();
+                        break;
+
+                    case '7':
+                        ResultadoEscolar();
                         break;
                 }
 
@@ -252,6 +263,97 @@ namespace aula02
             Console.WriteLine("### Resultado - Maior e Menor Número ###\n");
             Console.WriteLine($"Maior número informado: {maior}");
             Console.WriteLine($"Menor número informado: {menor}");
+
+            Console.WriteLine("\nPressione qualquer tecla para voltar...");
+            Console.ReadKey(intercept: true);
+        }
+        #endregion
+
+        #region Fatorial
+        private static void Fatorial()
+        {
+            Console.Clear();
+            Console.WriteLine("### Fatorial ###\n");
+
+            int numero;
+            long resultado = 1;
+
+            Console.Write("Digite um número entre 0 e 20: ");
+
+            while (!int.TryParse(Console.ReadLine(), out numero) ||
+                   numero < 0 || numero > 20)
+            {
+                Console.Write("Número inválido! Digite entre 0 e 20: ");
+            }
+
+            for (int i = numero; i > 1; i--)
+            {
+                resultado *= i;
+            }
+
+            Console.WriteLine($"\n{numero}! = {resultado}");
+
+            Console.WriteLine("\nPressione qualquer tecla para voltar...");
+            Console.ReadKey(intercept: true);
+        }
+        #endregion
+
+        #region Resultado Escolar
+        private static void ResultadoEscolar()
+        {
+            Console.Clear();
+            Console.WriteLine("### Resultado Escolar ###\n");
+
+            int quantidade;
+            int aprovados = 0;
+            int reprovados = 0;
+
+            double somaMedias = 0;
+
+            Console.Write("Quantidade de alunos: ");
+
+            while (!int.TryParse(Console.ReadLine(), out quantidade) ||
+                   quantidade < 1)
+            {
+                Console.Write("Quantidade inválida! Digite novamente: ");
+            }
+
+            for (int i = 1; i <= quantidade; i++)
+            {
+                Console.Write($"\nNome do aluno {i}: ");
+                string nome = Console.ReadLine() ?? "";
+
+                double media;
+
+                Console.Write($"Média final de {nome}: ");
+
+                while (!double.TryParse(Console.ReadLine(), out media) ||
+                       media < 0 || media > 10)
+                {
+                    Console.Write("Média inválida! Digite entre 0 e 10: ");
+                }
+
+                somaMedias += media;
+
+                if (media >= 7)
+                {
+                    aprovados++;
+                }
+                else
+                {
+                    reprovados++;
+                }
+            }
+
+            double mediaGeral = somaMedias / quantidade;
+            double percentual = (double)aprovados / quantidade * 100;
+
+            Console.Clear();
+            Console.WriteLine("### Resultado da Turma ###\n");
+            Console.WriteLine($"Aprovados: {aprovados}");
+            Console.WriteLine($"Reprovados: {reprovados}");
+            Console.WriteLine($"Média geral: {mediaGeral:F2}");
+            Console.WriteLine($"Aprovação: {percentual:F2}%");
 
             Console.WriteLine("\nPressione qualquer tecla para voltar...");
             Console.ReadKey(intercept: true);
