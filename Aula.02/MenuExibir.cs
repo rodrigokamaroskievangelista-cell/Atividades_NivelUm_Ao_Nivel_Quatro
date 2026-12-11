@@ -11,6 +11,7 @@ internal class Menu
         Console.WriteLine("0. Sair");
         Console.WriteLine("1. Apresentar Nivel I ");
         Console.WriteLine("2. Apresentar Nivel II");
+        Console.WriteLine("3. Apresentar Nivel III");
         Console.WriteLine("");
         Console.Write("Opção: ");
 
@@ -37,6 +38,10 @@ internal class Menu
                 
                 case '2':
                     NivelDois.Iniciar();
+                    break;
+
+                case '3':
+                    NivelTres.Iniciar();
                     break;
 
                 default:
